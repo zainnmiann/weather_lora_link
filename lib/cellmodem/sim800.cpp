@@ -77,7 +77,11 @@ bool Sim800::probe() {
   } restore{log_, log};
   for (uint32_t b : bauds) {
     serial_.end();
+#if defined(ARDUINO_ARCH_ESP32)
     serial_.begin(b, SERIAL_8N1, rxPin_, txPin_);
+#else
+    serial_.begin(b);  // STM32: the pins were fixed when the UART object was constructed
+#endif
     delay(50);
     for (int i = 0; i < 3; i++) {
       if (cmd("AT", "OK", 600)) {

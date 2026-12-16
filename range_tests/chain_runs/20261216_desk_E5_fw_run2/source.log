@@ -1,0 +1,120 @@
+   18.543s 1100s [relay 4] test reading: station 4 boot 19117 seq 55 queued (queue 1)
+   19.043s 1100s [relay 4] -> 3 ok (lseq 48283, try 1, queue 0)
+   38.486s 1120s [relay 4] test reading: station 4 boot 19117 seq 56 queued (queue 1)
+   38.986s 1120s [relay 4] -> 3 ok (lseq 48284, try 1, queue 0)
+   58.431s 1140s [relay 4] test reading: station 4 boot 19117 seq 57 queued (queue 1)
+   58.756s 1140s [relay 4] route: next hop 3, cost 24, 2 hops, epoch 12, 1 neighbours
+   58.769s 1140s [relay 4] status: in 0 (dup 0), sent 57, acked 56, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 21586/324000 ms/h, queue 1
+   58.932s 1140s [relay 4] -> 3 ok (lseq 48285, try 1, queue 0)
+   78.374s 1160s [relay 4] test reading: station 4 boot 19117 seq 58 queued (queue 1)
+   78.875s 1160s [relay 4] -> 3 ok (lseq 48286, try 1, queue 0)
+   98.315s 1180s [relay 4] test reading: station 4 boot 19117 seq 59 queued (queue 1)
+   98.815s 1180s [relay 4] -> 3 ok (lseq 48287, try 1, queue 0)
+  118.255s 1200s [relay 4] test reading: station 4 boot 19117 seq 60 queued (queue 1)
+  118.581s 1200s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 13, 1 neighbours
+  118.594s 1200s [relay 4] status: in 0 (dup 0), sent 60, acked 59, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 22905/324000 ms/h, queue 1
+  118.755s 1200s [relay 4] -> 3 ok (lseq 48288, try 1, queue 0)
+  138.202s 1220s [relay 4] test reading: station 4 boot 19117 seq 61 queued (queue 1)
+  138.702s 1220s [relay 4] -> 3 ok (lseq 48289, try 1, queue 0)
+  158.150s 1240s [relay 4] test reading: station 4 boot 19117 seq 62 queued (queue 1)
+  158.650s 1240s [relay 4] -> 3 ok (lseq 48290, try 1, queue 0)
+  178.099s 1260s [relay 4] test reading: station 4 boot 19117 seq 63 queued (queue 1)
+  178.424s 1260s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 13, 1 neighbours
+  178.437s 1260s [relay 4] status: in 0 (dup 0), sent 63, acked 62, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 23820/324000 ms/h, queue 1
+  178.599s 1260s [relay 4] -> 3 ok (lseq 48291, try 1, queue 0)
+  198.051s 1280s [relay 4] test reading: station 4 boot 19117 seq 64 queued (queue 1)
+  198.550s 1280s [relay 4] -> 3 ok (lseq 48292, try 1, queue 0)
+  218.001s 1300s [relay 4] test reading: station 4 boot 19117 seq 65 queued (queue 1)
+  218.501s 1300s [relay 4] -> 3 ok (lseq 48293, try 1, queue 0)
+  237.952s 1320s [relay 4] test reading: station 4 boot 19117 seq 66 queued (queue 1)
+  238.277s 1320s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 14, 1 neighbours
+  238.291s 1320s [relay 4] status: in 0 (dup 0), sent 66, acked 65, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 25139/324000 ms/h, queue 1
+  238.452s 1320s [relay 4] -> 3 ok (lseq 48294, try 1, queue 0)
+  257.904s 1340s [relay 4] test reading: station 4 boot 19117 seq 67 queued (queue 1)
+  258.405s 1340s [relay 4] -> 3 ok (lseq 48295, try 1, queue 0)
+  277.854s 1360s [relay 4] test reading: station 4 boot 19117 seq 68 queued (queue 1)
+  278.354s 1360s [relay 4] -> 3 ok (lseq 48296, try 1, queue 0)
+  297.803s 1380s [relay 4] test reading: station 4 boot 19117 seq 69 queued (queue 1)
+  298.128s 1380s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 14, 1 neighbours
+  298.142s 1380s [relay 4] status: in 0 (dup 0), sent 69, acked 68, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 26054/324000 ms/h, queue 1
+  298.303s 1380s [relay 4] -> 3 ok (lseq 48297, try 1, queue 0)
+  317.755s 1400s [relay 4] test reading: station 4 boot 19117 seq 70 queued (queue 1)
+  318.260s 1400s [relay 4] -> 3 ok (lseq 48298, try 1, queue 0)
+  337.706s 1420s [relay 4] test reading: station 4 boot 19117 seq 71 queued (queue 1)
+  338.210s 1420s [relay 4] -> 3 ok (lseq 48299, try 1, queue 0)
+  357.655s 1440s [relay 4] test reading: station 4 boot 19117 seq 72 queued (queue 1)
+  357.981s 1440s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 15, 1 neighbours
+  357.994s 1440s [relay 4] status: in 0 (dup 0), sent 72, acked 71, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 27373/324000 ms/h, queue 1
+  358.159s 1440s [relay 4] -> 3 ok (lseq 48300, try 1, queue 0)
+  377.607s 1460s [relay 4] test reading: station 4 boot 19117 seq 73 queued (queue 1)
+  378.111s 1460s [relay 4] -> 3 ok (lseq 48301, try 1, queue 0)
+  397.560s 1480s [relay 4] test reading: station 4 boot 19117 seq 74 queued (queue 1)
+  398.064s 1480s [relay 4] -> 3 ok (lseq 48302, try 1, queue 0)
+  417.513s 1500s [relay 4] test reading: station 4 boot 19117 seq 75 queued (queue 1)
+  417.838s 1500s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 15, 1 neighbours
+  417.851s 1500s [relay 4] status: in 0 (dup 0), sent 75, acked 74, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 28288/324000 ms/h, queue 1
+  418.017s 1500s [relay 4] -> 3 ok (lseq 48303, try 1, queue 0)
+  437.465s 1520s [relay 4] test reading: station 4 boot 19117 seq 76 queued (queue 1)
+  437.969s 1520s [relay 4] -> 3 ok (lseq 48304, try 1, queue 0)
+  457.419s 1540s [relay 4] test reading: station 4 boot 19117 seq 77 queued (queue 1)
+  457.923s 1540s [relay 4] -> 3 ok (lseq 48305, try 1, queue 0)
+  477.376s 1560s [relay 4] test reading: station 4 boot 19117 seq 78 queued (queue 1)
+  477.701s 1560s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 16, 1 neighbours
+  477.715s 1560s [relay 4] status: in 0 (dup 0), sent 78, acked 77, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 29607/324000 ms/h, queue 1
+  477.880s 1560s [relay 4] -> 3 ok (lseq 48306, try 1, queue 0)
+  497.331s 1580s [relay 4] test reading: station 4 boot 19117 seq 79 queued (queue 1)
+  497.835s 1580s [relay 4] -> 3 ok (lseq 48307, try 1, queue 0)
+  517.283s 1600s [relay 4] test reading: station 4 boot 19117 seq 80 queued (queue 1)
+  517.787s 1600s [relay 4] -> 3 ok (lseq 48308, try 1, queue 0)
+  537.236s 1620s [relay 4] test reading: station 4 boot 19117 seq 81 queued (queue 1)
+  537.562s 1620s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 16, 1 neighbours
+  537.575s 1620s [relay 4] status: in 0 (dup 0), sent 81, acked 80, retries 0, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 30522/324000 ms/h, queue 1
+  537.741s 1620s [relay 4] -> 3 ok (lseq 48309, try 1, queue 0)
+  557.187s 1640s [relay 4] test reading: station 4 boot 19117 seq 82 queued (queue 1)
+  557.692s 1640s [relay 4] -> 3 ok (lseq 48310, try 1, queue 0)
+  577.135s 1660s [relay 4] test reading: station 4 boot 19117 seq 83 queued (queue 1)
+  580.785s 1663s [relay 4] -> 3 ok (lseq 48311, try 2, queue 0)
+  597.084s 1680s [relay 4] test reading: station 4 boot 19117 seq 84 queued (queue 1)
+  597.409s 1680s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 17, 1 neighbours
+  597.422s 1680s [relay 4] status: in 0 (dup 0), sent 85, acked 83, retries 1, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 32146/324000 ms/h, queue 1
+  597.588s 1680s [relay 4] -> 3 ok (lseq 48312, try 1, queue 0)
+  617.031s 1700s [relay 4] test reading: station 4 boot 19117 seq 85 queued (queue 1)
+  617.535s 1700s [relay 4] -> 3 ok (lseq 48313, try 1, queue 0)
+  636.977s 1720s [relay 4] test reading: station 4 boot 19117 seq 86 queued (queue 1)
+  637.481s 1720s [relay 4] -> 3 ok (lseq 48314, try 1, queue 0)
+  656.923s 1740s [relay 4] test reading: station 4 boot 19117 seq 87 queued (queue 1)
+  657.248s 1740s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 17, 1 neighbours
+  657.261s 1740s [relay 4] status: in 0 (dup 0), sent 88, acked 86, retries 1, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 33061/324000 ms/h, queue 1
+  657.427s 1740s [relay 4] -> 3 ok (lseq 48315, try 1, queue 0)
+  676.868s 1760s [relay 4] test reading: station 4 boot 19117 seq 88 queued (queue 1)
+  677.372s 1760s [relay 4] -> 3 ok (lseq 48316, try 1, queue 0)
+  696.815s 1780s [relay 4] test reading: station 4 boot 19117 seq 89 queued (queue 1)
+  697.319s 1780s [relay 4] -> 3 ok (lseq 48317, try 1, queue 0)
+  716.764s 1800s [relay 4] test reading: station 4 boot 19117 seq 90 queued (queue 1)
+  717.089s 1800s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 18, 1 neighbours
+  717.102s 1800s [relay 4] status: in 0 (dup 0), sent 91, acked 89, retries 1, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 34380/324000 ms/h, queue 1
+  717.268s 1800s [relay 4] -> 3 ok (lseq 48318, try 1, queue 0)
+  736.712s 1820s [relay 4] test reading: station 4 boot 19117 seq 91 queued (queue 1)
+  737.217s 1820s [relay 4] -> 3 ok (lseq 48319, try 1, queue 0)
+  756.662s 1840s [relay 4] test reading: station 4 boot 19117 seq 92 queued (queue 1)
+  757.167s 1840s [relay 4] -> 3 ok (lseq 48320, try 1, queue 0)
+  776.614s 1860s [relay 4] test reading: station 4 boot 19117 seq 93 queued (queue 1)
+  776.940s 1860s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 18, 1 neighbours
+  776.953s 1860s [relay 4] status: in 0 (dup 0), sent 94, acked 92, retries 1, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 35295/324000 ms/h, queue 1
+  777.119s 1860s [relay 4] -> 3 ok (lseq 48321, try 1, queue 0)
+  796.566s 1880s [relay 4] test reading: station 4 boot 19117 seq 94 queued (queue 1)
+  797.071s 1880s [relay 4] -> 3 ok (lseq 48322, try 1, queue 0)
+  816.515s 1900s [relay 4] test reading: station 4 boot 19117 seq 95 queued (queue 1)
+  817.019s 1900s [relay 4] -> 3 ok (lseq 48323, try 1, queue 0)
+  836.465s 1920s [relay 4] test reading: station 4 boot 19117 seq 96 queued (queue 1)
+  836.791s 1920s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 19, 1 neighbours
+  836.804s 1920s [relay 4] status: in 0 (dup 0), sent 97, acked 95, retries 1, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 36614/324000 ms/h, queue 1
+  836.970s 1920s [relay 4] -> 3 ok (lseq 48324, try 1, queue 0)
+  856.416s 1940s [relay 4] test reading: station 4 boot 19117 seq 97 queued (queue 1)
+  856.921s 1940s [relay 4] -> 3 ok (lseq 48325, try 1, queue 0)
+  876.367s 1960s [relay 4] test reading: station 4 boot 19117 seq 98 queued (queue 1)
+  876.872s 1960s [relay 4] -> 3 ok (lseq 48326, try 1, queue 0)
+  896.317s 1980s [relay 4] test reading: station 4 boot 19117 seq 99 queued (queue 1)
+  896.642s 1980s [relay 4] route: next hop 3, cost 22, 2 hops, epoch 19, 1 neighbours
+  896.655s 1980s [relay 4] status: in 0 (dup 0), sent 100, acked 98, retries 1, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 37529/324000 ms/h, queue 1
+  896.821s 1980s [relay 4] -> 3 ok (lseq 48327, try 1, queue 0)

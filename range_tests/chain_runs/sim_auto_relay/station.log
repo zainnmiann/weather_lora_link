@@ -1,0 +1,38 @@
+16:31:47 [station 1] up on 869.525 MHz SF9 14 dBm, duty budget 324 s/h, next hop chosen automatically, TEST deaf to [3]
+16:31:47 [station 1] reading boot 63640 seq 1 queued (queue 1)
+16:31:47 [station 1] route status: next hop None, cost 65535, hops 0, epoch 0, neighbours 0, queue 1
+16:31:49 [station 1] route: next hop 2, cost 44, 2 hops (joined)
+16:31:50 [station 1] -> node 2 ok (lseq 59060, hop ack rssi=-97 snr=7.9, queue 0)
+16:31:57 [station 1] reading boot 63640 seq 2 queued (queue 1)
+16:31:57 [station 1] -> node 2 ok (lseq 59061, hop ack rssi=-87 snr=-2.1, queue 0)
+16:32:07 [station 1] reading boot 63640 seq 3 queued (queue 1)
+16:32:07 [station 1] -> node 2 ok (lseq 59062, hop ack rssi=-101 snr=-3.4, queue 0)
+16:32:17 [station 1] reading boot 63640 seq 4 queued (queue 1)
+16:32:17 [station 1] -> node 2 ok (lseq 59063, hop ack rssi=-87 snr=3.3, queue 0)
+16:32:27 [station 1] reading boot 63640 seq 5 queued (queue 1)
+16:32:27 [station 1] -> node 2 ok (lseq 59064, hop ack rssi=-109 snr=-3.5, queue 0)
+16:32:37 [station 1] reading boot 63640 seq 6 queued (queue 1)
+16:32:37 [station 1] -> node 2 ok (lseq 59065, hop ack rssi=-68 snr=-0.3, queue 0)
+16:32:47 [station 1] reading boot 63640 seq 7 queued (queue 1)
+16:32:47 [station 1] route status: next hop 2, cost 44, hops 2, epoch 1, neighbours 1, queue 1
+16:32:47 [station 1] -> node 2 ok (lseq 59066, hop ack rssi=-84 snr=9.7, queue 0)
+16:32:57 [station 1] reading boot 63640 seq 8 queued (queue 1)
+16:32:57 [station 1] -> node 2 ok (lseq 59067, hop ack rssi=-106 snr=-1.7, queue 0)
+16:33:07 [station 1] reading boot 63640 seq 9 queued (queue 1)
+16:33:08 [station 1] -> node 2 ok (lseq 59068, hop ack rssi=-84 snr=4.3, queue 0)
+16:33:17 [station 1] reading boot 63640 seq 10 queued (queue 1)
+16:33:17 [station 1] -> node 2 ok (lseq 59069, hop ack rssi=-61 snr=-3.2, queue 0)
+16:33:27 [station 1] reading boot 63640 seq 11 queued (queue 1)
+16:33:27 [station 1] -> node 2 ok (lseq 59070, hop ack rssi=-98 snr=-4.1, queue 0)
+16:33:37 [station 1] reading boot 63640 seq 12 queued (queue 1)
+16:33:37 [station 1] -> node 2 ok (lseq 59071, hop ack rssi=-81 snr=2.2, queue 0)
+16:33:47 [station 1] reading boot 63640 seq 13 queued (queue 1)
+16:33:47 [station 1] -> node 2 ok (lseq 59072, hop ack rssi=-75 snr=-0.3, queue 0)
+16:33:48 [station 1] route status: next hop 2, cost 34, hops 2, epoch 2, neighbours 1, queue 0
+16:33:57 [station 1] reading boot 63640 seq 14 queued (queue 1)
+16:33:58 [station 1] -> node 2 ok (lseq 59073, hop ack rssi=-65 snr=8.0, queue 0)
+16:34:07 [station 1] reading boot 63640 seq 15 queued (queue 1)
+16:34:07 [station 1] -> node 2 ok (lseq 59074, hop ack rssi=-103 snr=6.9, queue 0)
+16:34:48 [station 1] route status: next hop 2, cost 34, hops 2, epoch 2, neighbours 1, queue 0
+16:35:17 [station 1] held []
+16:35:17 [station 1] stopped; queue 0; stats {"sent": 15, "acked": 15, "retries": 0, "fwd_in": 0, "dup_in": 0, "delivered": 0, "recoveries": 0, "duty_waits": 0, "airtime_s": 4.56, "faults": 0, "dropped": 0, "refused_duty": 0, "published": 0, "unexpected_errors": 0, "refused_route": 0, "beacons": 0, "route_changes": 1}

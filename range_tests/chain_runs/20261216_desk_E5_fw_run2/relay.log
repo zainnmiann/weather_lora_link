@@ -1,0 +1,120 @@
+    4.935s 1200s [relay 3] route: next hop 2, cost 12, 1 hops, epoch 12, 2 neighbours
+    4.948s 1200s [relay 3] status: in 55 (dup 0), sent 59, acked 55, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 0, crc 0, radio errors 0, airtime 32705/324000 ms/h, queue 0
+   18.866s 1213s [relay 3] <- 4 lseq 48283 rssi -4 snr 10.5, queued (1)
+   19.557s 1214s [relay 3] -> 2 ok (lseq 65276, try 1, queue 0)
+   38.809s 1234s [relay 3] <- 4 lseq 48284 rssi -5 snr 10.8, queued (1)
+   39.499s 1234s [relay 3] -> 2 ok (lseq 65277, try 1, queue 0)
+   58.754s 1254s [relay 3] <- 4 lseq 48285 rssi -3 snr 10.5, queued (1)
+   59.445s 1254s [relay 3] -> 2 ok (lseq 65278, try 1, queue 0)
+   64.651s 1260s [relay 3] route: next hop 2, cost 12, 1 hops, epoch 12, 2 neighbours
+   64.664s 1260s [relay 3] status: in 58 (dup 0), sent 62, acked 58, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 34103/324000 ms/h, queue 0
+   78.697s 1274s [relay 3] <- 4 lseq 48286 rssi -3 snr 10.5, queued (1)
+   79.385s 1274s [relay 3] -> 2 ok (lseq 65279, try 1, queue 0)
+   98.638s 1294s [relay 3] <- 4 lseq 48287 rssi -3 snr 11.2, queued (1)
+   99.328s 1294s [relay 3] -> 2 ok (lseq 65280, try 1, queue 0)
+  118.578s 1314s [relay 3] <- 4 lseq 48288 rssi -4 snr 11.0, queued (1)
+  119.270s 1314s [relay 3] -> 2 ok (lseq 65281, try 1, queue 0)
+  124.369s 1320s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 13, 2 neighbours
+  124.382s 1320s [relay 3] status: in 61 (dup 0), sent 65, acked 61, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 35905/324000 ms/h, queue 0
+  138.524s 1334s [relay 3] <- 4 lseq 48289 rssi -4 snr 10.8, queued (1)
+  139.213s 1334s [relay 3] -> 2 ok (lseq 65282, try 1, queue 0)
+  158.472s 1354s [relay 3] <- 4 lseq 48290 rssi -3 snr 10.5, queued (1)
+  159.163s 1354s [relay 3] -> 2 ok (lseq 65283, try 1, queue 0)
+  178.421s 1374s [relay 3] <- 4 lseq 48291 rssi -5 snr 10.8, queued (1)
+  179.114s 1375s [relay 3] -> 2 ok (lseq 65284, try 1, queue 0)
+  184.083s 1380s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 13, 2 neighbours
+  184.096s 1380s [relay 3] status: in 64 (dup 0), sent 68, acked 64, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 37303/324000 ms/h, queue 0
+  198.373s 1394s [relay 3] <- 4 lseq 48292 rssi -6 snr 10.5, queued (1)
+  199.062s 1395s [relay 3] -> 2 ok (lseq 65285, try 1, queue 0)
+  218.323s 1414s [relay 3] <- 4 lseq 48293 rssi -4 snr 10.8, queued (1)
+  219.015s 1415s [relay 3] -> 2 ok (lseq 65286, try 1, queue 0)
+  238.275s 1434s [relay 3] <- 4 lseq 48294 rssi -4 snr 11.2, queued (1)
+  238.963s 1435s [relay 3] -> 2 ok (lseq 65287, try 1, queue 0)
+  243.794s 1440s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 14, 2 neighbours
+  243.807s 1440s [relay 3] status: in 67 (dup 0), sent 71, acked 67, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 39105/324000 ms/h, queue 0
+  258.227s 1454s [relay 3] <- 4 lseq 48295 rssi -4 snr 10.8, queued (1)
+  258.917s 1455s [relay 3] -> 2 ok (lseq 65288, try 1, queue 0)
+  278.177s 1474s [relay 3] <- 4 lseq 48296 rssi -4 snr 11.5, queued (1)
+  278.870s 1475s [relay 3] -> 2 ok (lseq 65289, try 1, queue 0)
+  298.125s 1494s [relay 3] <- 4 lseq 48297 rssi -4 snr 11.2, queued (1)
+  298.815s 1495s [relay 3] -> 2 ok (lseq 65290, try 1, queue 0)
+  303.512s 1500s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 14, 2 neighbours
+  303.525s 1500s [relay 3] status: in 70 (dup 0), sent 74, acked 70, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 40503/324000 ms/h, queue 0
+  318.082s 1514s [relay 3] <- 4 lseq 48298 rssi -4 snr 10.8, queued (1)
+  318.772s 1515s [relay 3] -> 2 ok (lseq 65291, try 1, queue 0)
+  338.033s 1534s [relay 3] <- 4 lseq 48299 rssi -4 snr 10.2, queued (1)
+  338.721s 1535s [relay 3] -> 2 ok (lseq 65292, try 1, queue 0)
+  357.982s 1554s [relay 3] <- 4 lseq 48300 rssi -4 snr 10.8, queued (1)
+  358.672s 1555s [relay 3] -> 2 ok (lseq 65293, try 1, queue 0)
+  363.234s 1560s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 15, 2 neighbours
+  363.247s 1560s [relay 3] status: in 73 (dup 0), sent 77, acked 73, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 42305/324000 ms/h, queue 0
+  377.934s 1574s [relay 3] <- 4 lseq 48301 rssi -3 snr 10.5, queued (1)
+  378.626s 1575s [relay 3] -> 2 ok (lseq 65294, try 1, queue 0)
+  397.887s 1594s [relay 3] <- 4 lseq 48302 rssi -4 snr 10.8, queued (1)
+  398.577s 1595s [relay 3] -> 2 ok (lseq 65295, try 1, queue 0)
+  417.840s 1614s [relay 3] <- 4 lseq 48303 rssi -4 snr 11.0, queued (1)
+  418.531s 1615s [relay 3] -> 2 ok (lseq 65296, try 1, queue 0)
+  422.959s 1620s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 15, 2 neighbours
+  422.972s 1620s [relay 3] status: in 76 (dup 0), sent 80, acked 76, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 43703/324000 ms/h, queue 0
+  437.792s 1634s [relay 3] <- 4 lseq 48304 rssi -4 snr 11.5, queued (1)
+  438.480s 1635s [relay 3] -> 2 ok (lseq 65297, try 1, queue 0)
+  457.746s 1654s [relay 3] <- 4 lseq 48305 rssi -4 snr 11.2, queued (1)
+  458.436s 1655s [relay 3] -> 2 ok (lseq 65298, try 1, queue 0)
+  477.703s 1674s [relay 3] <- 4 lseq 48306 rssi -3 snr 10.2, queued (1)
+  478.395s 1675s [relay 3] -> 2 ok (lseq 65299, try 1, queue 0)
+  482.688s 1680s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 16, 2 neighbours
+  482.701s 1680s [relay 3] status: in 79 (dup 0), sent 83, acked 79, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 45505/324000 ms/h, queue 0
+  497.657s 1695s [relay 3] <- 4 lseq 48307 rssi -4 snr 12.0, queued (1)
+  498.346s 1695s [relay 3] -> 2 ok (lseq 65300, try 1, queue 0)
+  517.610s 1715s [relay 3] <- 4 lseq 48308 rssi -4 snr 10.8, queued (1)
+  518.299s 1715s [relay 3] -> 2 ok (lseq 65301, try 1, queue 0)
+  537.563s 1735s [relay 3] <- 4 lseq 48309 rssi -3 snr 11.0, queued (1)
+  538.255s 1735s [relay 3] -> 2 ok (lseq 65302, try 1, queue 0)
+  542.415s 1740s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 16, 2 neighbours
+  542.428s 1740s [relay 3] status: in 82 (dup 0), sent 86, acked 82, retries 4, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 46903/324000 ms/h, queue 0
+  557.514s 1755s [relay 3] <- 4 lseq 48310 rssi -3 snr 10.5, queued (1)
+  558.201s 1755s [relay 3] -> 2 ok (lseq 65303, try 1, queue 0)
+  580.607s 1778s [relay 3] <- 4 lseq 48311 rssi -4 snr 11.8, queued (1)
+  584.475s 1782s [relay 3] -> 2 ok (lseq 65304, try 2, queue 0)
+  597.410s 1795s [relay 3] <- 4 lseq 48312 rssi -3 snr 10.8, queued (1)
+  598.103s 1795s [relay 3] -> 2 ok (lseq 65305, try 1, queue 0)
+  602.140s 1800s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 17, 2 neighbours
+  602.153s 1800s [relay 3] status: in 85 (dup 0), sent 90, acked 85, retries 5, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 49010/324000 ms/h, queue 0
+  617.357s 1815s [relay 3] <- 4 lseq 48313 rssi -3 snr 10.5, queued (1)
+  618.046s 1815s [relay 3] -> 2 ok (lseq 65306, try 1, queue 0)
+  637.304s 1835s [relay 3] <- 4 lseq 48314 rssi -3 snr 11.0, queued (1)
+  637.994s 1836s [relay 3] -> 2 ok (lseq 65307, try 1, queue 0)
+  657.250s 1855s [relay 3] <- 4 lseq 48315 rssi -2 snr 11.2, queued (1)
+  657.941s 1856s [relay 3] -> 2 ok (lseq 65308, try 1, queue 0)
+  661.877s 1860s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 17, 2 neighbours
+  661.890s 1860s [relay 3] status: in 88 (dup 0), sent 93, acked 88, retries 5, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 50408/324000 ms/h, queue 0
+  677.195s 1875s [relay 3] <- 4 lseq 48316 rssi -2 snr 11.0, queued (1)
+  677.883s 1876s [relay 3] -> 2 ok (lseq 65309, try 1, queue 0)
+  697.142s 1895s [relay 3] <- 4 lseq 48317 rssi -2 snr 10.8, queued (1)
+  697.833s 1896s [relay 3] -> 2 ok (lseq 65310, try 1, queue 0)
+  717.090s 1915s [relay 3] <- 4 lseq 48318 rssi -3 snr 11.0, queued (1)
+  717.783s 1916s [relay 3] -> 2 ok (lseq 65311, try 1, queue 0)
+  721.617s 1920s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 18, 2 neighbours
+  721.631s 1920s [relay 3] status: in 91 (dup 0), sent 96, acked 91, retries 5, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 52210/324000 ms/h, queue 0
+  737.039s 1935s [relay 3] <- 4 lseq 48319 rssi -5 snr 11.0, queued (1)
+  737.728s 1936s [relay 3] -> 2 ok (lseq 65312, try 1, queue 0)
+  756.989s 1955s [relay 3] <- 4 lseq 48320 rssi -3 snr 10.8, queued (1)
+  757.681s 1956s [relay 3] -> 2 ok (lseq 65313, try 1, queue 0)
+  776.941s 1975s [relay 3] <- 4 lseq 48321 rssi -3 snr 11.5, queued (1)
+  777.635s 1976s [relay 3] -> 2 ok (lseq 65314, try 1, queue 0)
+  781.360s 1980s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 18, 2 neighbours
+  781.373s 1980s [relay 3] status: in 94 (dup 0), sent 99, acked 94, retries 5, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 53608/324000 ms/h, queue 0
+  796.893s 1995s [relay 3] <- 4 lseq 48322 rssi -3 snr 11.0, queued (1)
+  797.582s 1996s [relay 3] -> 2 ok (lseq 65315, try 1, queue 0)
+  816.842s 2015s [relay 3] <- 4 lseq 48323 rssi -4 snr 10.5, queued (1)
+  817.534s 2016s [relay 3] -> 2 ok (lseq 65316, try 1, queue 0)
+  836.792s 2035s [relay 3] <- 4 lseq 48324 rssi -4 snr 11.5, queued (1)
+  837.481s 2036s [relay 3] -> 2 ok (lseq 65317, try 1, queue 0)
+  841.099s 2040s [relay 3] route: next hop 2, cost 11, 1 hops, epoch 19, 2 neighbours
+  841.112s 2040s [relay 3] status: in 97 (dup 0), sent 102, acked 97, retries 5, delivered 0, rejected 0, refused 0+0, dropped 0, bad 1, crc 0, radio errors 0, airtime 55410/324000 ms/h, queue 0
+  856.744s 2055s [relay 3] <- 4 lseq 48325 rssi -4 snr 10.2, queued (1)
+  857.433s 2056s [relay 3] -> 2 ok (lseq 65318, try 1, queue 0)
+  876.694s 2075s [relay 3] <- 4 lseq 48326 rssi -4 snr 11.2, queued (1)
+  877.386s 2076s [relay 3] -> 2 ok (lseq 65319, try 1, queue 0)
+  896.643s 2095s [relay 3] <- 4 lseq 48327 rssi -4 snr 12.0, queued (1)
+  897.331s 2096s [relay 3] -> 2 ok (lseq 65320, try 1, queue 0)

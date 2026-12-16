@@ -1,0 +1,123 @@
+     2.0s 252s [gateway 2] <- 3 lseq 65221 hops 1 rssi -95 snr 7.2
+     2.0s DELIVERED {"station":4,"boot":43712,"seq":1,"hops":1,"last_hop_from":3,"rssi":-95,"snr":7.2,"frame":"020004c0aa0100a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5f3a242a7"}
+    21.2s 271s [gateway 2] <- 3 lseq 65222 hops 1 rssi -94 snr 10.0
+    21.2s DELIVERED {"station":4,"boot":19117,"seq":1,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.0,"frame":"020004ad4a0100a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a583f6d2f2"}
+    40.8s 291s [gateway 2] <- 3 lseq 65223 hops 1 rssi -98 snr 9.0
+    40.8s DELIVERED {"station":4,"boot":19117,"seq":2,"hops":1,"last_hop_from":3,"rssi":-98,"snr":9.0,"frame":"020004ad4a0200a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5363ed6af"}
+    48.9s 300s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 3, 0 neighbours
+    48.9s 300s [gateway 2] status: in 3 (dup 0), sent 0, acked 0, retries 0, delivered 3, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 1089/324000 ms/h, queue 0
+    61.0s 312s [gateway 2] <- 3 lseq 65224 hops 1 rssi -102 snr 6.2
+    61.0s DELIVERED {"station":4,"boot":19117,"seq":3,"hops":1,"last_hop_from":3,"rssi":-102,"snr":6.2,"frame":"020004ad4a0300a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a59e761a04"}
+    81.1s 332s [gateway 2] <- 3 lseq 65225 hops 1 rssi -94 snr 10.2
+    81.1s DELIVERED {"station":4,"boot":19117,"seq":4,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.2,"frame":"020004ad4a0400a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a83269a7"}
+   100.8s 352s [gateway 2] <- 3 lseq 65226 hops 1 rssi -94 snr 10.2
+   100.8s DELIVERED {"station":4,"boot":19117,"seq":5,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.2,"frame":"020004ad4a0500a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a57eb3fcae"}
+   108.8s 360s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 4, 0 neighbours
+   108.8s 360s [gateway 2] status: in 6 (dup 0), sent 0, acked 0, retries 0, delivered 6, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 1774/324000 ms/h, queue 0
+   120.9s 372s [gateway 2] <- 3 lseq 65227 hops 1 rssi -100 snr 8.0
+   120.9s DELIVERED {"station":4,"boot":19117,"seq":6,"hops":1,"last_hop_from":3,"rssi":-100,"snr":8.0,"frame":"020004ad4a0600a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a54a83ed36"}
+   140.5s 392s [gateway 2] <- 3 lseq 65228 hops 1 rssi -92 snr 10.5
+   140.5s DELIVERED {"station":4,"boot":19117,"seq":7,"hops":1,"last_hop_from":3,"rssi":-92,"snr":10.5,"frame":"020004ad4a0700a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5f619531a"}
+   160.7s 412s [gateway 2] <- 3 lseq 65229 hops 1 rssi -100 snr 8.0
+   160.7s DELIVERED {"station":4,"boot":19117,"seq":8,"hops":1,"last_hop_from":3,"rssi":-100,"snr":8.0,"frame":"020004ad4a0800a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a57542426c"}
+   168.3s 420s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 4, 0 neighbours
+   168.3s 420s [gateway 2] status: in 9 (dup 0), sent 0, acked 0, retries 0, delivered 9, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 2257/324000 ms/h, queue 0
+   180.8s 432s [gateway 2] <- 3 lseq 65230 hops 1 rssi -100 snr 7.8
+   180.8s DELIVERED {"station":4,"boot":19117,"seq":9,"hops":1,"last_hop_from":3,"rssi":-100,"snr":7.8,"frame":"020004ad4a0900a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a531cdb8e5"}
+   200.5s 452s [gateway 2] <- 3 lseq 65231 hops 1 rssi -94 snr 10.2
+   200.5s DELIVERED {"station":4,"boot":19117,"seq":10,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.2,"frame":"020004ad4a0a00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5c7f8e8f9"}
+   220.6s 472s [gateway 2] <- 3 lseq 65232 hops 1 rssi -93 snr 10.0
+   220.6s DELIVERED {"station":4,"boot":19117,"seq":11,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a0b00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a51680edf4"}
+   228.2s 480s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 5, 0 neighbours
+   228.2s 480s [gateway 2] status: in 12 (dup 0), sent 0, acked 0, retries 0, delivered 12, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 2942/324000 ms/h, queue 0
+   240.3s 492s [gateway 2] <- 3 lseq 65233 hops 1 rssi -93 snr 10.0
+   240.3s DELIVERED {"station":4,"boot":19117,"seq":12,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a0c00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5121602dd"}
+   260.5s 512s [gateway 2] <- 3 lseq 65234 hops 1 rssi -93 snr 10.0
+   260.5s DELIVERED {"station":4,"boot":19117,"seq":13,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a0d00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a9e621a5"}
+   280.6s 532s [gateway 2] <- 3 lseq 65235 hops 1 rssi -93 snr 10.0
+   280.6s DELIVERED {"station":4,"boot":19117,"seq":14,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a0e00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a515bac6ef"}
+   287.7s 540s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 5, 0 neighbours
+   287.7s 540s [gateway 2] status: in 15 (dup 0), sent 0, acked 0, retries 0, delivered 15, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 3425/324000 ms/h, queue 0
+   300.3s 552s [gateway 2] <- 3 lseq 65236 hops 1 rssi -93 snr 10.0
+   300.3s DELIVERED {"station":4,"boot":19117,"seq":15,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a0f00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a554397246"}
+   320.4s 572s [gateway 2] <- 3 lseq 65237 hops 1 rssi -93 snr 9.5
+   320.4s DELIVERED {"station":4,"boot":19117,"seq":16,"hops":1,"last_hop_from":3,"rssi":-93,"snr":9.5,"frame":"020004ad4a1000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5efe395c8"}
+   340.1s 592s [gateway 2] <- 3 lseq 65238 hops 1 rssi -94 snr 9.8
+   340.1s DELIVERED {"station":4,"boot":19117,"seq":17,"hops":1,"last_hop_from":3,"rssi":-94,"snr":9.8,"frame":"020004ad4a1100a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5ae3b578c"}
+   347.6s 600s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 6, 0 neighbours
+   347.6s 600s [gateway 2] status: in 18 (dup 0), sent 0, acked 0, retries 0, delivered 18, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 4110/324000 ms/h, queue 0
+   360.2s 612s [gateway 2] <- 3 lseq 65239 hops 1 rssi -94 snr 9.5
+   360.2s DELIVERED {"station":4,"boot":19117,"seq":18,"hops":1,"last_hop_from":3,"rssi":-94,"snr":9.5,"frame":"020004ad4a1200a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5b03e6ffe"}
+   379.9s 632s [gateway 2] <- 3 lseq 65240 hops 1 rssi -94 snr 9.8
+   379.9s DELIVERED {"station":4,"boot":19117,"seq":19,"hops":1,"last_hop_from":3,"rssi":-94,"snr":9.8,"frame":"020004ad4a1300a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5105e1a45"}
+   400.0s 652s [gateway 2] <- 3 lseq 65241 hops 1 rssi -94 snr 9.5
+   400.0s DELIVERED {"station":4,"boot":19117,"seq":20,"hops":1,"last_hop_from":3,"rssi":-94,"snr":9.5,"frame":"020004ad4a1400a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5d726975a"}
+   407.1s 660s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 6, 0 neighbours
+   407.1s 660s [gateway 2] status: in 21 (dup 0), sent 0, acked 0, retries 0, delivered 21, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 4593/324000 ms/h, queue 0
+   420.2s 672s [gateway 2] <- 3 lseq 65242 hops 1 rssi -95 snr 9.5
+   420.2s DELIVERED {"station":4,"boot":19117,"seq":21,"hops":1,"last_hop_from":3,"rssi":-95,"snr":9.5,"frame":"020004ad4a1500a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5c641046e"}
+   439.8s 692s [gateway 2] <- 3 lseq 65243 hops 1 rssi -93 snr 9.8
+   439.8s DELIVERED {"station":4,"boot":19117,"seq":22,"hops":1,"last_hop_from":3,"rssi":-93,"snr":9.8,"frame":"020004ad4a1600a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a51e2e30c5"}
+   460.0s 712s [gateway 2] <- 3 lseq 65244 hops 1 rssi -93 snr 10.0
+   460.0s DELIVERED {"station":4,"boot":19117,"seq":23,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a1700a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5c42357d1"}
+   467.1s 720s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 7, 0 neighbours
+   467.1s 720s [gateway 2] status: in 24 (dup 0), sent 0, acked 0, retries 0, delivered 24, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 5278/324000 ms/h, queue 0
+   479.6s 733s [gateway 2] <- 3 lseq 65245 hops 1 rssi -93 snr 10.2
+   479.6s DELIVERED {"station":4,"boot":19117,"seq":24,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.2,"frame":"020004ad4a1800a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5d185c51b"}
+   499.9s 753s [gateway 2] <- 3 lseq 65246 hops 1 rssi -93 snr 9.8
+   499.9s DELIVERED {"station":4,"boot":19117,"seq":25,"hops":1,"last_hop_from":3,"rssi":-93,"snr":9.8,"frame":"020004ad4a1900a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50265ce18"}
+   519.6s 773s [gateway 2] <- 3 lseq 65247 hops 1 rssi -91 snr -5.2
+   519.6s DELIVERED {"station":4,"boot":19117,"seq":26,"hops":1,"last_hop_from":3,"rssi":-91,"snr":-5.2,"frame":"020004ad4a1a00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a53c874808"}
+   526.8s 780s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 7, 0 neighbours
+   526.8s 780s [gateway 2] status: in 27 (dup 0), sent 0, acked 0, retries 0, delivered 27, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 5761/324000 ms/h, queue 0
+   539.4s 793s [gateway 2] <- 3 lseq 65248 hops 1 rssi -93 snr 9.8
+   539.4s DELIVERED {"station":4,"boot":19117,"seq":27,"hops":1,"last_hop_from":3,"rssi":-93,"snr":9.8,"frame":"020004ad4a1b00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a512103abf"}
+   559.8s 813s [gateway 2] <- 3 lseq 65249 hops 1 rssi -93 snr 10.0
+   559.8s DELIVERED {"station":4,"boot":19117,"seq":28,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a1c00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a540870745"}
+   579.6s 833s [gateway 2] <- 3 lseq 65250 hops 1 rssi -93 snr 10.0
+   579.6s DELIVERED {"station":4,"boot":19117,"seq":29,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a1d00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5768525d3"}
+   583.1s 837s [gateway 2] <- 3 repeat lseq 65250, re-acked
+   586.2s 840s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 8, 0 neighbours
+   586.2s 840s [gateway 2] status: in 30 (dup 1), sent 0, acked 0, retries 0, delivered 30, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 6607/324000 ms/h, queue 0
+   599.4s 853s [gateway 2] <- 3 lseq 65251 hops 1 rssi -95 snr 10.2
+   599.4s DELIVERED {"station":4,"boot":19117,"seq":30,"hops":1,"last_hop_from":3,"rssi":-95,"snr":10.2,"frame":"020004ad4a1e00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5b75e5f8e"}
+   619.6s 873s [gateway 2] <- 3 lseq 65252 hops 1 rssi -93 snr 10.0
+   619.6s DELIVERED {"station":4,"boot":19117,"seq":31,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a1f00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a56c252b98"}
+   639.4s 893s [gateway 2] <- 3 lseq 65253 hops 1 rssi -94 snr 10.0
+   639.4s DELIVERED {"station":4,"boot":19117,"seq":32,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.0,"frame":"020004ad4a2000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a54cc21ff0"}
+   646.0s 900s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 8, 0 neighbours
+   646.0s 900s [gateway 2] status: in 33 (dup 1), sent 0, acked 0, retries 0, delivered 33, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 7090/324000 ms/h, queue 0
+   659.2s 913s [gateway 2] <- 3 lseq 65254 hops 1 rssi -94 snr 9.8
+   659.2s DELIVERED {"station":4,"boot":19117,"seq":33,"hops":1,"last_hop_from":3,"rssi":-94,"snr":9.8,"frame":"020004ad4a2100a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5691f729d"}
+   679.4s 933s [gateway 2] <- 3 lseq 65255 hops 1 rssi -94 snr 10.0
+   679.4s DELIVERED {"station":4,"boot":19117,"seq":34,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.0,"frame":"020004ad4a2200a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5c0bd5cfc"}
+   699.2s 953s [gateway 2] <- 3 lseq 65256 hops 1 rssi -92 snr 9.8
+   699.2s DELIVERED {"station":4,"boot":19117,"seq":35,"hops":1,"last_hop_from":3,"rssi":-92,"snr":9.8,"frame":"020004ad4a2300a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5262ac6e9"}
+   705.7s 960s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 9, 0 neighbours
+   705.7s 960s [gateway 2] status: in 36 (dup 1), sent 0, acked 0, retries 0, delivered 36, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 7775/324000 ms/h, queue 0
+   718.8s 973s [gateway 2] <- 3 lseq 65257 hops 1 rssi -90 snr 5.2
+   719.3s DELIVERED {"station":4,"boot":19117,"seq":36,"hops":1,"last_hop_from":3,"rssi":-90,"snr":5.2,"frame":"020004ad4a2400a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5b746b889"}
+   739.0s 993s [gateway 2] <- 3 lseq 65258 hops 1 rssi -94 snr 10.5
+   739.0s DELIVERED {"station":4,"boot":19117,"seq":37,"hops":1,"last_hop_from":3,"rssi":-94,"snr":10.5,"frame":"020004ad4a2500a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a51f7399cf"}
+   759.2s 1013s [gateway 2] <- 3 lseq 65259 hops 1 rssi -92 snr 2.2
+   759.2s DELIVERED {"station":4,"boot":19117,"seq":38,"hops":1,"last_hop_from":3,"rssi":-92,"snr":2.2,"frame":"020004ad4a2600a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5ee2878cb"}
+   765.2s 1020s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 9, 0 neighbours
+   765.2s 1020s [gateway 2] status: in 39 (dup 1), sent 0, acked 0, retries 0, delivered 39, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 8258/324000 ms/h, queue 0
+   778.8s 1033s [gateway 2] <- 3 lseq 65260 hops 1 rssi -93 snr 10.0
+   778.8s DELIVERED {"station":4,"boot":19117,"seq":39,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a2700a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a54a0f1925"}
+   799.0s 1053s [gateway 2] <- 3 lseq 65261 hops 1 rssi -91 snr 10.8
+   799.0s DELIVERED {"station":4,"boot":19117,"seq":40,"hops":1,"last_hop_from":3,"rssi":-91,"snr":10.8,"frame":"020004ad4a2800a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a527a09397"}
+   818.7s 1073s [gateway 2] <- 3 lseq 65262 hops 1 rssi -94 snr 9.5
+   818.7s DELIVERED {"station":4,"boot":19117,"seq":41,"hops":1,"last_hop_from":3,"rssi":-94,"snr":9.5,"frame":"020004ad4a2900a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a52727b973"}
+   825.2s 1080s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 10, 0 neighbours
+   825.2s 1080s [gateway 2] status: in 42 (dup 1), sent 0, acked 0, retries 0, delivered 42, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 8943/324000 ms/h, queue 0
+   838.8s 1093s [gateway 2] <- 3 lseq 65263 hops 1 rssi -93 snr -0.8
+   838.8s DELIVERED {"station":4,"boot":19117,"seq":42,"hops":1,"last_hop_from":3,"rssi":-93,"snr":-0.8,"frame":"020004ad4a2a00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5902f7d24"}
+   858.5s 1113s [gateway 2] <- 3 lseq 65264 hops 1 rssi -92 snr 10.2
+   858.5s DELIVERED {"station":4,"boot":19117,"seq":43,"hops":1,"last_hop_from":3,"rssi":-92,"snr":10.2,"frame":"020004ad4a2b00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a52071a37f"}
+   878.6s 1133s [gateway 2] <- 3 lseq 65265 hops 1 rssi -93 snr 10.0
+   878.6s DELIVERED {"station":4,"boot":19117,"seq":44,"hops":1,"last_hop_from":3,"rssi":-93,"snr":10.0,"frame":"020004ad4a2c00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5d0a8df6f"}
+   884.7s 1140s [gateway 2] route: next hop -1, cost 0, 0 hops, epoch 10, 0 neighbours
+   884.7s 1140s [gateway 2] status: in 45 (dup 1), sent 0, acked 0, retries 0, delivered 45, rejected 0, refused 0+0, dropped 0, bad 0, crc 2, radio errors 0, airtime 9426/324000 ms/h, queue 0
+   898.8s 1154s [gateway 2] <- 3 lseq 65266 hops 1 rssi -91 snr 10.5
+   898.8s DELIVERED {"station":4,"boot":19117,"seq":45,"hops":1,"last_hop_from":3,"rssi":-91,"snr":10.5,"frame":"020004ad4a2d00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a504312bcc"}

@@ -1,8 +1,8 @@
 // LakeLink hop node on an ESP32 with an SX1278 (Ra-01 / XL1278-SMT, 433 MHz). One firmware, three roles:
 //
 //   station (ROLE 1): reads the weather sensors (lib/wxstation), signs each reading (lib/wxlink, 33 bytes)
-//                     and sends it to NEXT_HOP.
-//   relay   (ROLE 2): accepts readings addressed to it, acknowledges them and forwards them to NEXT_HOP.
+//                     and sends it towards the gateway.
+//   relay   (ROLE 2): accepts readings addressed to it, acknowledges them and forwards them.
 //   gateway (ROLE 3): accepts readings, checks the station's signature, drops repeats and prints
 //                     one `DELIVERED {json}` line per reading on USB serial (the uploader reads these).
 //                     Built with CELL_URL, it also uploads each new reading itself through a SIM800L
@@ -17,6 +17,17 @@
 // the duty-cycle budget (90 % of the legal limit, sliding hour); with no airtime left a node does not
 // acknowledge, so the sender keeps the packet.
 // The radio is polled (no DIO0 / RESET wired); a radio that stops answering is re-initialised.
+//
+// Next hop: chosen automatically (lib/hoplink/route.h). The gateway broadcasts a BEACON every HOP_BEACON_S
+// seconds, relays pass it on, and every node sends to the neighbour with the cheapest way to the gateway,
+// moving on by itself when that neighbour stops answering. Built with NEXT_HOP, a node always sends to
+// that node instead (the old static chain). The gateway keeps a boot counter in flash (NVS) so its new
+// epochs after a restart are recognised as newer.
+//
+// RADIO_E5: the radio is a Wio-E5 / LoRa-E5 mini (868 MHz, factory AT firmware, TEST mode) on UART2
+// (E5_RX_PIN <- module TX, E5_TX_PIN -> module RX) instead of an SX1278 on SPI. Frequency, SF and power
+// then come from WX_FREQ_MHZ / WX_SF / WX_TX_POWER_DBM (lib/wxlink/wx_config.h). The module forgets its
+// TEST settings on a power glitch, so they are re-sent every 10 minutes and after any failed command.
 #include <Arduino.h>
 #include <SPI.h>
 #include <esp_random.h>
@@ -24,11 +35,19 @@
 #include <esp_timer.h>
 
 #include "link.h"
+#include "route.h"
+#ifdef RADIO_E5
+#include "e5_radio.h"
+#else
 #include "sx1278.h"
+#endif
 #include "wx_config.h"
 #include "wx_frame.h"
 #if ROLE == 1
 #include "wx_station.h"
+#endif
+#if ROLE == 3
+#include <Preferences.h>
 #endif
 #if ROLE == 3 && defined(CELL_URL)
 #include "cell_uplink.h"
@@ -43,9 +62,17 @@
 #ifndef NODE_ID
 #error "NODE_ID must be set"
 #endif
-#if ROLE != 3 && !defined(NEXT_HOP)
-#error "NEXT_HOP must be set for a station or relay"
+#ifndef HOP_BEACON_S
+#define HOP_BEACON_S 120  // gateway: one routing epoch every 2 minutes
 #endif
+#ifdef RADIO_E5
+#if !defined(E5_RX_PIN) || !defined(E5_TX_PIN)
+#error "E5_RX_PIN and E5_TX_PIN must be set"
+#endif
+#define HOP_FREQ_MHZ float(atof(WX_FREQ_MHZ))
+#define HOP_SF atoi(WX_SF + 2)  // "SF9" -> 9
+#define HOP_POWER_DBM WX_TX_POWER_DBM
+#else
 #ifndef LORA_NSS
 #error "LORA_NSS must be set"
 #endif
@@ -58,10 +85,13 @@
 #ifndef HOP_POWER_DBM
 #define HOP_POWER_DBM 10  // 433 MHz SRD limit is 10 mW e.r.p.
 #endif
+#endif
 #ifndef WX_STATION_ID
 #define WX_STATION_ID 1
 #endif
 
+#define STR2(x) #x
+#define STR(x) STR2(x)
 static const char* kRoleName = ROLE == 1 ? "station" : ROLE == 2 ? "relay" : "gateway";
 static const uint8_t kKey[] = WX_HMAC_KEY;
 static uint64_t nowMs() { return uint64_t(esp_timer_get_time() / 1000); }
@@ -76,6 +106,36 @@ static void logf(const char* fmt, ...) {
 }
 
 // ---- radio --------------------------------------------------------------------------------------
+#ifdef RADIO_E5
+static HardwareSerial E5Serial(2);
+static E5Radio e5r(E5Serial, E5_RX_PIN, E5_TX_PIN, E5_RST_PIN);
+
+// The SX1278 interface used below, on top of the E5 AT driver.
+struct E5Adapter {
+  uint32_t crcErrors = 0;  // the AT firmware does not report packets that failed the CRC
+  int32_t lastFeiHz = 0;
+  bool transmit(const uint8_t* data, size_t len) { return e5r.transmit(data, len); }
+  bool startReceive() { return e5r.startReceive(); }
+  bool poll(uint8_t* buf, size_t cap, size_t& len, int& rssi, float& snr) {
+    e5::RxMeta m;
+    if (!e5r.poll(buf, cap, len, m)) return false;
+    rssi = m.rssi;
+    snr = m.snr;
+    return true;
+  }
+  // Same formula as Sx1278::airtimeMs: BW 125 kHz, CR 4/5, explicit header, CRC on.
+  uint32_t airtimeMs(size_t len) const {
+    const int sf = HOP_SF;
+    const float tsym = float(1 << sf) / 125.0f;
+    const int de = sf >= 11 ? 1 : 0;
+    const int n = 8 + max(int(ceilf((8.0f * len - 4 * sf + 28 + 16) / (4.0f * (sf - 2 * de)))) * 5, 0);
+    return uint32_t(ceilf((WX_TX_PREAMBLE + 4.25f) * tsym + n * tsym));
+  }
+} radio;
+static bool radioReady = false;
+
+static bool radioInit() { return e5r.configure() && e5r.startReceive(); }
+#else
 static Sx1278 radio(SPI, LORA_NSS);
 static bool radioReady = false;
 
@@ -87,6 +147,7 @@ static bool radioInit() {
   c.preamble = WX_TX_PREAMBLE;
   return radio.begin(c) && radio.startReceive();
 }
+#endif
 
 // ---- duty cycle ---------------------------------------------------------------------------------
 // One-minute buckets; 61 are summed so the window always covers at least a full hour.
@@ -122,7 +183,7 @@ struct DutyCycle {
 } duty;
 
 struct Stats {
-  uint32_t in, dupIn, sent, acked, retries, refusedDuty, dropped, bad, radioErrors, delivered, rejected;
+  uint32_t in, dupIn, sent, acked, retries, refusedDuty, refusedNoRoute, dropped, bad, radioErrors, delivered, rejected;
 } stats;
 
 static bool send(const uint8_t* frame, size_t len) {
@@ -141,6 +202,40 @@ static bool send(const uint8_t* frame, size_t len) {
   return true;
 }
 
+// ---- routing ------------------------------------------------------------------------------------
+static hoplink::Router router;
+
+static void routeBegin() {
+  hoplink::Router::Config c;
+  c.self = NODE_ID;
+  c.role = ROLE == 1 ? hoplink::Router::kStation : ROLE == 2 ? hoplink::Router::kRelay : hoplink::Router::kGateway;
+  c.beaconPeriodMs = uint32_t(HOP_BEACON_S) * 1000;
+#ifdef NEXT_HOP
+  c.fixedParent = NEXT_HOP;
+#endif
+#if ROLE == 3
+  Preferences prefs;  // boot counter: orders this gateway's epochs across restarts
+  prefs.begin("hopnode", false);
+  c.gatewayBoot = prefs.getUInt("gwboot", 0) + 1;
+  prefs.putUInt("gwboot", c.gatewayBoot);
+  prefs.end();
+#endif
+  router.begin(c, esp_random() | 1);
+}
+
+static void routePoll() {
+  uint8_t frame[hoplink::kHdr + hoplink::kBeaconPayload + hoplink::kMac];
+  const size_t n = router.poll(nowMs(), kKey, sizeof(kKey), frame, sizeof(frame));
+  if (n && radioReady && duty.allows(radio.airtimeMs(n))) send(frame, n);
+  if (router.takeChange()) {
+    if (router.parent() >= 0)
+      logf("route: next hop %d, cost %u, %u hops (%s)", router.parent(), router.cost(), router.hops(),
+           hoplink::Router::reasonName(router.reason()));
+    else
+      logf("route: none (%s); readings wait, asking neighbours", hoplink::Router::reasonName(router.reason()));
+  }
+}
+
 // ---- outgoing queue (station, relay) ------------------------------------------------------------
 #if ROLE != 3
 struct Item {
@@ -148,6 +243,7 @@ struct Item {
   uint8_t len, hops, attempts;
   uint16_t lseq;
   uint64_t nextTry;
+  int sentTo;  // the next hop of the latest transmission
 };
 static const int kQueueMax = 64;
 static Item queue[kQueueMax];
@@ -172,6 +268,7 @@ static void enqueue(const uint8_t* payload, size_t len, uint8_t hops) {
   it.attempts = 0;
   it.lseq = ++myLseq;
   it.nextTry = 0;
+  it.sentTo = -1;
   qCount++;
 }
 
@@ -182,30 +279,37 @@ static void pump() {
     if (acked) {
       inflight = acked = false;
       stats.acked++;
-      logf("-> %d ok (lseq %u, try %u, queue %d)", NEXT_HOP, it.lseq, it.attempts + 1, qCount - 1);
+      router.onAttempt(uint8_t(it.sentTo), true, now);
+      logf("-> %d ok (lseq %u, try %u, queue %d)", it.sentTo, it.lseq, it.attempts + 1, qCount - 1);
       qHead = (qHead + 1) % kQueueMax;
       qCount--;
     } else if (now >= ackDeadline) {
       inflight = false;
       if (it.attempts < 255) it.attempts++;
       stats.retries++;
-      if (it.attempts < 3) {
+      router.onAttempt(uint8_t(it.sentTo), false, now);
+      if (router.parent() >= 0 && router.parent() != it.sentTo) {
+        it.attempts = 0;  // moved to another next hop: quick tries again
+        it.nextTry = now + 300 + esp_random() % 700;
+      } else if (it.attempts < 3) {
         it.nextTry = now + 300 + esp_random() % 700;
       } else {
         const int last = int(sizeof(kBackoffS) / sizeof(kBackoffS[0])) - 1;
         const uint32_t wait = kBackoffS[min(int(it.attempts) - 3, last)] * (700 + esp_random() % 600);
         it.nextTry = now + wait;
-        logf("-> %d unreachable after %u tries; kept, retry in %lu s (queue %d)", NEXT_HOP, it.attempts,
+        logf("-> %d unreachable after %u tries; kept, retry in %lu s (queue %d)", it.sentTo, it.attempts,
              (unsigned long)(wait / 1000), qCount);
       }
     }
     return;
   }
-  if (!qCount || !radioReady) return;
+  const int nextHop = router.parent();
+  if (!qCount || !radioReady || nextHop < 0) return;
   Item& it = queue[qHead];
   if (now < it.nextTry) return;
+  it.sentTo = nextHop;
   uint8_t frame[hoplink::kMaxFrame];
-  size_t n = hoplink::encodeFwd(NODE_ID, NEXT_HOP, it.lseq, it.hops, it.payload, it.len, kKey, sizeof(kKey), frame,
+  size_t n = hoplink::encodeFwd(NODE_ID, uint8_t(nextHop), it.lseq, it.hops, it.payload, it.len, kKey, sizeof(kKey), frame,
                                 sizeof(frame));
   if (!n) {
     logf("BUG: could not encode a frame; dropped");
@@ -327,10 +431,19 @@ static void onFrame(const uint8_t* buf, size_t len, int rssi, float snr) {
     stats.bad++;
     return;
   }
+  if (f.type == hoplink::kBeacon) {
+    hoplink::Beacon b;
+    if (hoplink::parseBeacon(f, b)) router.onBeacon(b, snr, nowMs());
+    return;
+  }
+  if (f.type == hoplink::kSolicit) {
+    router.onSolicit(f.src, nowMs());
+    return;
+  }
   if (f.dst != NODE_ID) return;
   if (f.type == hoplink::kHack) {
 #if ROLE != 3
-    if (inflight && f.src == NEXT_HOP && qCount && f.lseq == queue[qHead].lseq) acked = true;
+    if (inflight && qCount && f.src == queue[qHead].sentTo && f.lseq == queue[qHead].lseq) acked = true;
 #endif
     return;
   }
@@ -344,7 +457,16 @@ static void onFrame(const uint8_t* buf, size_t len, int rssi, float snr) {
   }
   uint8_t d[8];
   hoplink::digest8(f.payload, f.payloadLen, d);
-  if (seenBefore(f, d)) {
+  const bool repeat = seenBefore(f, d);
+#if ROLE == 2
+  if (f.src == router.parent()) router.onDataFromParent(nowMs());  // we disagree about the tree
+  if (!repeat && !router.acceptsData()) {
+    stats.refusedNoRoute++;
+    logf("<- %d lseq %u refused: no working route to the gateway (sender keeps it)", f.src, f.lseq);
+    return;
+  }
+#endif
+  if (repeat) {
     stats.dupIn++;
     logf("<- %d repeat lseq %u, re-acked", f.src, f.lseq);
   } else {
@@ -407,12 +529,37 @@ void setup() {
 #endif
   esp_task_wdt_init(30, true);
   esp_task_wdt_add(NULL);
+#if defined(RADIO_E5) && defined(LORA_PARK_NSS)
+  // An unused SX1278 on this SPI bus: deselect it and put it to sleep so it never answers other traffic.
+  pinMode(LORA_PARK_NSS, OUTPUT);
+  digitalWrite(LORA_PARK_NSS, HIGH);
   SPI.begin(18, 19, 23, -1);
+  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+  digitalWrite(LORA_PARK_NSS, LOW);
+  SPI.transfer(0x01 | 0x80);  // RegOpMode <- sleep
+  SPI.transfer(0x00);
+  digitalWrite(LORA_PARK_NSS, HIGH);
+  SPI.endTransaction();
+#elif !defined(RADIO_E5)
+  SPI.begin(18, 19, 23, -1);
+#endif
 #if ROLE == 1
+#ifdef RADIO_E5
+  wxstation::Options opt;
+  // GPIO17 is both UART TX and the AS3935 interrupt line: poll the lightning detector instead.
+  opt.lightningInterrupt = !(E5_TX_PIN == 17 || E5_RX_PIN == 17);
+  wxstation::begin(opt);
+#else
   pinMode(LORA_NSS, OUTPUT);
   digitalWrite(LORA_NSS, HIGH);  // keep the radio off the bus while the lightning sensor starts
   wxstation::begin();
+#endif
   bootId = uint16_t(esp_random());
+#endif
+#ifdef RADIO_E5
+  e5r.begin(E5_BAUD);
+  e5r.setLog(&Serial);
+  if (strncmp(WX_SF, "SF", 2) || HOP_SF < 7 || HOP_SF > 12) logf("ERROR: WX_SF \"%s\" is not SF7..SF12", WX_SF);
 #endif
 #if ROLE != 3
   myLseq = uint16_t(esp_random());
@@ -428,14 +575,15 @@ void setup() {
 #endif
   duty.begin(HOP_FREQ_MHZ);
   radioReady = radioInit();
-#if ROLE == 3
-  logf("LakeLink hop node: gateway, %.3f MHz SF%d %d dBm, radio %s, duty budget %lu ms/h", HOP_FREQ_MHZ, HOP_SF,
-       HOP_POWER_DBM, radioReady ? "ready" : "NOT RESPONDING", (unsigned long)duty.budgetMs);
+  routeBegin();
+#ifdef NEXT_HOP
+  char hopText[24];
+  snprintf(hopText, sizeof(hopText), "next hop %d (fixed)", NEXT_HOP);
 #else
-  logf("LakeLink hop node: %s -> next hop %d, %.3f MHz SF%d %d dBm, radio %s, duty budget %lu ms/h", kRoleName,
-       NEXT_HOP, HOP_FREQ_MHZ, HOP_SF, HOP_POWER_DBM, radioReady ? "ready" : "NOT RESPONDING",
-       (unsigned long)duty.budgetMs);
+  const char* hopText = ROLE == 3 ? "beacon every " STR(HOP_BEACON_S) " s" : "next hop chosen automatically";
 #endif
+  logf("LakeLink hop node: %s, %s, %.3f MHz SF%d %d dBm, radio %s, duty budget %lu ms/h", kRoleName, hopText,
+       HOP_FREQ_MHZ, HOP_SF, HOP_POWER_DBM, radioReady ? "ready" : "NOT RESPONDING", (unsigned long)duty.budgetMs);
   if (!duty.budgetMs) logf("ERROR: %.3f MHz is outside every allowed band; will never transmit", HOP_FREQ_MHZ);
 }
 
@@ -458,10 +606,27 @@ void loop() {
     if (radio.poll(buf, sizeof(buf), len, rssi, snr)) onFrame(buf, len, rssi, snr);
     else if (radio.crcErrors != crcBefore) logf("packet with CRC error (fei %ld Hz)", (long)radio.lastFeiHz);
   }
+  routePoll();
 #if ROLE != 3
   pump();
 #endif
   static uint64_t lastCheck = 0, lastStatus = 0;
+#ifdef RADIO_E5
+  // The E5 cannot be queried without leaving receive: re-send its settings now and then (and retry soon
+  // while it does not answer). Not while a packet waits for its acknowledgement.
+#if ROLE != 3
+  const bool busy = inflight;
+#else
+  const bool busy = false;
+#endif
+  if (!busy && nowMs() - lastCheck > (radioReady ? 600000 : 10000)) {
+    lastCheck = nowMs();
+    const bool was = radioReady;
+    radioReady = radioInit();
+    if (!radioReady) stats.radioErrors++;
+    if (was != radioReady || !radioReady) logf("radio %s", radioReady ? "answers again" : "NOT RESPONDING (wiring? power?)");
+  }
+#else
   if (nowMs() - lastCheck > 5000) {  // a brown-out or loose wire resets the chip to FSK standby
     lastCheck = nowMs();
     if (!radioReady || !radio.healthy()) {
@@ -474,20 +639,25 @@ void loop() {
       logf("radio %s (version 0x%02X opmode 0x%02X)", radioReady ? "re-initialised" : "not responding", radio.version(), radio.reg(0x01));
     }
   }
+#endif
   if (nowMs() - lastStatus > 60000) {
     lastStatus = nowMs();
-    logf("status: in %lu (dup %lu), sent %lu, acked %lu, retries %lu, delivered %lu, rejected %lu, refused %lu, "
+    logf("route: next hop %d, cost %u, %u hops, epoch %lu, %d neighbours", router.parent(), router.cost(),
+         router.hops(), (unsigned long)(router.epoch() & 0xFFFFF), router.neighbors(nowMs()));
+    logf("status: in %lu (dup %lu), sent %lu, acked %lu, retries %lu, delivered %lu, rejected %lu, refused %lu+%lu, "
          "dropped %lu, bad %lu, crc %lu, radio errors %lu, airtime %lu/%lu ms/h"
 #if ROLE != 3
          ", queue %d", (unsigned long)stats.in, (unsigned long)stats.dupIn, (unsigned long)stats.sent,
          (unsigned long)stats.acked, (unsigned long)stats.retries, (unsigned long)stats.delivered,
-         (unsigned long)stats.rejected, (unsigned long)stats.refusedDuty, (unsigned long)stats.dropped,
+         (unsigned long)stats.rejected, (unsigned long)stats.refusedDuty, (unsigned long)stats.refusedNoRoute,
+         (unsigned long)stats.dropped,
          (unsigned long)stats.bad, (unsigned long)radio.crcErrors, (unsigned long)stats.radioErrors,
          (unsigned long)duty.used(), (unsigned long)duty.budgetMs, qCount);
 #else
          , (unsigned long)stats.in, (unsigned long)stats.dupIn, (unsigned long)stats.sent,
          (unsigned long)stats.acked, (unsigned long)stats.retries, (unsigned long)stats.delivered,
-         (unsigned long)stats.rejected, (unsigned long)stats.refusedDuty, (unsigned long)stats.dropped,
+         (unsigned long)stats.rejected, (unsigned long)stats.refusedDuty, (unsigned long)stats.refusedNoRoute,
+         (unsigned long)stats.dropped,
          (unsigned long)stats.bad, (unsigned long)radio.crcErrors, (unsigned long)stats.radioErrors,
          (unsigned long)duty.used(), (unsigned long)duty.budgetMs);
 #endif

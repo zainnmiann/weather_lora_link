@@ -1,6 +1,7 @@
 // SIM800L (2G) driver over a UART, using the modem's own HTTP stack (plain HTTP; the SIM800L cannot do
 // modern TLS, so the payload is HMAC-signed instead). Every call has a deadline and returns; nothing
-// waits forever. Meant to run in its own task: `tick` is called while waiting (feed the watchdog).
+// waits forever. Meant to run in its own task (ESP32) or from loop() (STM32): `tick` is called while
+// waiting (feed the watchdog; on the Wio-E5 gateway it also keeps the radio going).
 #pragma once
 #include <Arduino.h>
 
@@ -8,6 +9,7 @@ class Sim800 {
  public:
   using Tick = void (*)();
 
+  // ESP32: rxPin/txPin are the UART pins. STM32: ignored, the UART object already has its pins.
   Sim800(HardwareSerial& serial, int rxPin, int txPin) : serial_(serial), rxPin_(rxPin), txPin_(txPin) {}
   void setLog(Print* log) { log_ = log; }
   void setTick(Tick tick) { tick_ = tick; }

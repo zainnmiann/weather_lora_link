@@ -2,7 +2,7 @@
 """Runs one station -> relay -> gateway scenario on real boards (or fake_air ports) and checks it.
 
   chain_run.py NAME --gw PORT --relay PORT --station PORT [--duration S] [--interval S]
-               [--kill relay|gateway|station --kill-at S --restart-at S]
+               [--auto [--force-relay]] [--kill relay|gateway|station --kill-at S --restart-at S]
                [--relay-args "..."] [--gw-args "..."] [--station-args "..."] [--freq MHz]
 
 Logs go to range_tests/chain_runs/<NAME>/. The station is stopped at --duration; relay and gateway
@@ -22,9 +22,15 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "range_tests" / "chain_runs"
 
 
+AUTO = False  # --auto: next hop chosen automatically (no --next)
+
+
 def start(role, port, extra, log, freq, gen_for=None):
     cmd = [sys.executable, "-u", str(HERE / "e5_node.py"), "-p", port, "--role", role, "--freq", freq]
-    cmd += {"gateway": ["--id", "3"], "relay": ["--id", "2", "--next", "3"], "station": ["--id", "1", "--next", "2"]}[role]
+    if AUTO:
+        cmd += {"gateway": ["--id", "3"], "relay": ["--id", "2"], "station": ["--id", "1"]}[role]
+    else:
+        cmd += {"gateway": ["--id", "3"], "relay": ["--id", "2", "--next", "3"], "station": ["--id", "1", "--next", "2"]}[role]
     cmd += shlex.split(extra)
     if role == "station" and gen_for is not None:
         cmd += ["--gen-for", f"{max(1.0, gen_for):.0f}"]
@@ -58,7 +64,15 @@ def main():
     ap.add_argument("--relay-args", default="")
     ap.add_argument("--gw-args", default="")
     ap.add_argument("--station-args", default="")
+    ap.add_argument("--auto", action="store_true", help="automatic next hop (gateway beacons, nodes choose)")
+    ap.add_argument("--force-relay", action="store_true",
+                    help="with --auto: station and gateway ignore each other, as if out of range, so readings must hop")
     a = ap.parse_args()
+    global AUTO
+    AUTO = a.auto
+    if a.force_relay:
+        a.station_args += " --fault-deaf-from 3"
+        a.gw_args += " --fault-deaf-from 1"
 
     d = OUT / a.name
     d.mkdir(parents=True, exist_ok=True)

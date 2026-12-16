@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """One node of the hop chain, driving a LoRa-E5 (factory AT firmware) from a computer.
 
-  station: makes a (fake) signed reading every --interval s and hands it to --next
-  relay:   acknowledges packets addressed to it and forwards them to --next
+  station: makes a (fake) signed reading every --interval s and hands it to the next hop
+  relay:   acknowledges packets addressed to it and forwards them to the next hop
   gateway: acknowledges packets addressed to it, checks the station's signature, prints JSON
-           (and optionally publishes it over MQTT)
+           (and optionally publishes it over MQTT); broadcasts a routing BEACON every --beacon s
+
+Next hop: chosen automatically, with the firmware's own routing code (lib/hoplink/route.h through
+tools/hoproute.py): every node sends to the neighbour with the cheapest way to the gateway and moves on by
+itself when that neighbour stops answering. --next N fixes it instead (the old static chain).
 
 Each hop is acknowledged separately (HACK). Packets that cannot be delivered stay queued and
 are retried later (store-and-forward), so a broken hop delays readings instead of losing them.
 Transmissions respect the EU868 duty-cycle limit of the chosen frequency (1 %, or 10 % in
 869.4-869.65 MHz). Radio or serial failures are recovered from instead of exiting.
 
-Example chain on one computer (three boards on USB):
+Example network on one computer (three boards on USB):
   e5_node.py -p /dev/cu.usbserial-A --role gateway --id 3
-  e5_node.py -p /dev/cu.usbserial-B --role relay   --id 2 --next 3
-  e5_node.py -p /dev/cu.usbserial-C --role station --id 1 --next 2 --interval 30
+  e5_node.py -p /dev/cu.usbserial-B --role relay   --id 2
+  e5_node.py -p /dev/cu.usbserial-C --role station --id 1 --interval 30
+All boards hear each other on a desk, so the station would send straight to the gateway; to force the hop,
+make the two deaf to each other: --fault-deaf-from 3 on the station, --fault-deaf-from 1 on the gateway.
 
 --fault-* options inject failures for testing only.
 """
@@ -32,6 +38,7 @@ from collections import deque
 from datetime import datetime, timezone
 
 import hopnet as hn
+import hoproute
 import wxframe as wf
 from e5_bench import E5, E5Disconnected, E5Error, config_default, fake_reading
 
@@ -45,6 +52,10 @@ E2E_BOOTS_KEPT = 16       # gateway remembers the last seq of this many boots pe
 
 def ts():
     return datetime.now().strftime("%H:%M:%S")
+
+
+def now_ms():
+    return time.monotonic() * 1000
 
 
 def lora_airtime_s(n_bytes, sf, bw_hz=125000, preamble=12, cr=1):
@@ -114,7 +125,21 @@ class Node:
                           duty_waits=0, airtime_s=0.0, faults=0, dropped=0, refused_duty=0, published=0,
                           unexpected_errors=0)
         self.state_path = args.state
+        self.gwboot = None
         self.load_state()
+        # Routing: automatic unless --next fixes the next hop. The gateway always runs it (it beacons).
+        self.auto = args.role != "gateway" and args.next is None
+        self.router = None
+        self.deaf_from = {int(x) for x in str(args.fault_deaf_from or "").split(",") if x.strip()}
+        if self.auto or (args.role == "gateway" and args.beacon > 0):
+            if args.role == "gateway":
+                # orders this gateway's routing epochs across restarts
+                self.gwboot = (self.gwboot + 1) if self.gwboot is not None else int(time.time() // 60)
+                self.save_state()
+            self.router = hoproute.Router(self.me, args.role, key, beacon_period_s=args.beacon or 120,
+                                          gateway_boot=self.gwboot or 0, seed=random.getrandbits(32))
+        self.stats.update(refused_route=0, beacons=0, route_changes=0)
+        self.next_route_status = 0.0
 
     # ---- persistence: queue, link sequence and duplicate memory survive a restart ----------
     def load_state(self):
@@ -128,6 +153,7 @@ class Node:
         self.seen = {(a, b, bytes.fromhex(c)): now for a, b, c in s["seen"]}
         self.e2e_seen = {int(k): {int(b): q for b, q in v} for k, v in s["e2e_seen"].items()}
         self.outbox = deque(s.get("outbox", []))
+        self.gwboot = s.get("gwboot")
         self.duty.log = deque((a, b) for a, b in s.get("duty", []) if time.time() - a < 3600)
         self.log(f"restored state: {len(self.outq)} queued, {len(self.seen)} remembered packets")
 
@@ -137,7 +163,7 @@ class Node:
         s = dict(lseq=self.lseq, outq=[[p.hex(), h, l] for p, h, l, *_ in self.outq],
                  seen=[[a, b, c.hex()] for a, b, c in self.seen],
                  e2e_seen={k: [[b, q] for b, q in v.items()] for k, v in self.e2e_seen.items()},
-                 duty=list(self.duty.log), outbox=list(self.outbox))
+                 duty=list(self.duty.log), outbox=list(self.outbox), gwboot=self.gwboot)
         tmp = self.state_path + ".tmp"
         with open(tmp, "w") as f:
             json.dump(s, f)
@@ -176,14 +202,18 @@ class Node:
         self.outq.append([payload, hops, self.lseq, 0, 0.0])
         self.save_state()
 
+    def next_hop(self):
+        return self.router.parent() if self.auto else self.nxt
+
     def pump(self):
-        if not self.outq or self.nxt is None:
+        target = self.next_hop()
+        if not self.outq or target is None:
             return
         item = self.outq[0]
         payload, hops, lseq, attempts, next_try = item
         if time.monotonic() < next_try:
             return
-        frame = hn.encode_fwd(self.me, self.nxt, lseq, hops, payload, self.key)
+        frame = hn.encode_fwd(self.me, target, lseq, hops, payload, self.key)
         if not self.duty.allows(lora_airtime_s(len(frame), self.sf)):
             if not self.duty_blocked:
                 self.log(f"duty-cycle budget reached ({self.duty.used():.1f}/{self.duty.budget:.0f} s per hour); "
@@ -196,9 +226,11 @@ class Node:
         try:
             self.transmit(frame)
             self.stats["sent"] += 1
-            got = self.wait_hack(lseq)
+            got = self.wait_hack(lseq, target)
         finally:
             self.inflight = None
+        if self.auto:
+            self.router.attempt(target, bool(got), now_ms())
         if got:
             if any(it is item for it in self.outq):  # remove exactly the packet that was acknowledged
                 for i, it in enumerate(self.outq):
@@ -207,33 +239,70 @@ class Node:
                         break
             self.save_state()
             self.stats["acked"] += 1
-            self.log(f"-> node {self.nxt} ok (lseq {lseq}, hop ack rssi={got[0]} snr={got[1]}, queue {len(self.outq)})")
+            self.log(f"-> node {target} ok (lseq {lseq}, hop ack rssi={got[0]} snr={got[1]}, queue {len(self.outq)})")
             return
         item[3] = attempts + 1
         self.stats["retries"] += 1
-        if item[3] < FAST_RETRIES:
+        if self.auto and self.next_hop() not in (None, target):
+            item[3] = 0  # moved to another next hop: quick tries again
+            item[4] = time.monotonic() + random.uniform(0.3, 1.0)
+        elif item[3] < FAST_RETRIES:
             item[4] = time.monotonic() + random.uniform(0.3, 1.0)
         else:
             step = BACKOFF_S[min(item[3] - FAST_RETRIES, len(BACKOFF_S) - 1)]
             wait = step * random.uniform(0.7, 1.3)
             item[4] = time.monotonic() + wait
-            self.log(f"-> node {self.nxt} unreachable after {item[3]} tries; kept, retrying in {wait:.0f}s "
+            self.log(f"-> node {target} unreachable after {item[3]} tries; kept, retrying in {wait:.0f}s "
                      f"(queue {len(self.outq)})")
 
-    def wait_hack(self, lseq):
+    def wait_hack(self, lseq, target):
         deadline = time.monotonic() + ACK_TIMEOUT_S
         while (remaining := deadline - time.monotonic()) > 0:
             pkt = self.e5.poll_packet(remaining)
             if not pkt:
                 return None
-            link = hn.decode(pkt[0], self.key)
-            if link is None or link.dst != self.me:
-                continue
-            if link.type == hn.T_HACK and link.src == self.nxt and link.lseq == lseq:
+            link = self.handle(pkt)
+            if link and link.type == hn.T_HACK and link.src == target and link.lseq == lseq:
                 return pkt[1], pkt[2]
-            if link.type == hn.T_FWD:
-                self.on_fwd(link, pkt[1], pkt[2])
         return None
+
+    def handle(self, pkt):
+        """Routes one received packet: routing frames to the router, FWD to on_fwd. Returns a HACK for us."""
+        buf, rssi, snr = pkt
+        if self.deaf_from and len(buf) > 3 and buf[0] == hn.MAGIC and buf[2] in self.deaf_from:
+            return None  # TEST: pretend this node is out of range
+        if self.router and self.router.frame(buf, snr, now_ms()):
+            return None
+        link = hn.decode(buf, self.key)
+        if link is None or link.dst != self.me:
+            return None
+        if link.type == hn.T_FWD:
+            if self.role != "station":
+                self.on_fwd(link, rssi, snr)
+            return None
+        return link
+
+    def route_poll(self):
+        """Sends the router's BEACON / SOLICIT when due; logs route changes and a status line each minute."""
+        if not self.router:
+            return
+        frame = self.router.poll(now_ms())
+        if frame and self.duty.allows(lora_airtime_s(len(frame), self.sf)):
+            self.transmit(frame)
+            self.stats["beacons"] += 1
+        if self.router.take_change():
+            self.stats["route_changes"] += 1
+            p = self.router.parent()
+            if p is not None:
+                self.log(f"route: next hop {p}, cost {self.router.cost()}, {self.router.hops()} hops "
+                         f"({self.router.reason()})")
+            else:
+                self.log(f"route: none ({self.router.reason()}); readings wait, asking neighbours")
+        if time.monotonic() >= self.next_route_status:
+            self.next_route_status = time.monotonic() + 60
+            self.log(f"route status: next hop {self.next_hop()}, cost {self.router.cost()}, hops {self.router.hops()}, "
+                     f"epoch {self.router.epoch() & 0xFFFFF}, neighbours {self.router.neighbors(now_ms())}, "
+                     f"queue {len(self.outq)}")
 
     # ---- receiving side ---------------------------------------------------------------------
     def on_fwd(self, link, rssi, snr):
@@ -251,6 +320,13 @@ class Node:
         self.seen = {k: t for k, t in self.seen.items() if now - t < SEEN_TTL_S}
         key = (link.src, link.lseq, hashlib.sha256(link.payload).digest()[:8])
         repeat = key in self.seen
+        if self.auto and self.role == "relay":
+            if link.src == self.router.parent():
+                self.router.data_from_parent(now_ms())  # we disagree about the tree
+            if not repeat and not self.router.accepts():
+                self.stats["refused_route"] += 1
+                self.log(f"<- node {link.src} lseq {link.lseq} refused: no working route to the gateway (sender keeps it)")
+                return
         if not repeat:
             self.seen[key] = now
             self.stats["fwd_in"] += 1
@@ -259,7 +335,7 @@ class Node:
                     self.log(f"<- node {link.src} dropped: hop limit")
                 else:
                     self.enqueue(link.payload, link.hops + 1)  # saves state
-                    self.log(f"<- node {link.src} lseq {link.lseq} rssi={rssi} snr={snr}, forwarding to {self.nxt}")
+                    self.log(f"<- node {link.src} lseq {link.lseq} rssi={rssi} snr={snr}, forwarding to {self.next_hop()}")
             elif self.role == "gateway":
                 self.deliver(link, rssi, snr)
                 self.save_state()
@@ -357,7 +433,9 @@ def main():
     ap.add_argument("-p", "--port", required=True, help="/dev/cu.* path, or dev:lora1 / sn:<USB serial>")
     ap.add_argument("--role", choices=["station", "relay", "gateway"], required=True)
     ap.add_argument("--id", type=int, required=True, help="this node's id (1-254)")
-    ap.add_argument("--next", type=int, help="next hop's node id (station and relay)")
+    ap.add_argument("--next", type=int, help="fixed next hop's node id (station and relay); default: chosen automatically")
+    ap.add_argument("--beacon", type=float, default=120, help="gateway: seconds between routing beacons (0 = none)")
+    ap.add_argument("--fault-deaf-from", default="", help="TEST: ignore every frame from these node ids (comma list), as if out of range")
     ap.add_argument("--interval", type=float, default=30, help="station: seconds between readings")
     ap.add_argument("--station-id", type=int, default=1, help="station: id inside the signed reading")
     ap.add_argument("--telem-port", help="station: read real readings from the weather station's USB port (TELEM lines)")
@@ -375,8 +453,6 @@ def main():
     ap.add_argument("--fault-radio-error", type=float, default=0.0, help="TEST: probability of a fake radio error per transmit")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
-    if args.role != "gateway" and args.next is None:
-        ap.error("--next is required for station and relay")
     try:
         DutyCycle(args.freq, args.duty_budget)
     except ValueError as err:
@@ -414,8 +490,11 @@ def main():
         telem = TelemSource(args.telem_port, log=lambda m: print(f"{ts()} [station {args.id}] {m}", flush=True))
     try:
         node.bring_up()
-        node.log(f"up on {args.freq} MHz {args.sf} {args.power} dBm, duty budget {node.duty.budget:.0f} s/h"
-                 + (f", next hop {args.next}" if args.next else ""))
+        node.log(f"up on {args.freq} MHz {args.sf} {args.power} dBm, duty budget {node.duty.budget:.0f} s/h, "
+                 + (f"next hop {args.next} (fixed)" if args.next else
+                    f"boot {node.gwboot}, beacon every {args.beacon:.0f} s" if args.role == "gateway" and node.router else
+                    "no beacons" if args.role == "gateway" else "next hop chosen automatically")
+                 + (f", TEST deaf to {sorted(node.deaf_from)}" if node.deaf_from else ""))
         next_reading = started = time.monotonic()
         while True:
             try:
@@ -443,13 +522,12 @@ def main():
                         node.enqueue(wf.encode_data(fake_reading(args.station_id, boot, seq, rain), key), 1)
                         node.log(f"reading boot {boot} seq {seq} queued (queue {len(node.outq)})")
                     next_reading += args.interval
+                node.route_poll()
                 node.pump()
                 node.flush_outbox()
                 pkt = e5.poll_packet(0.2)
                 if pkt:
-                    link = hn.decode(pkt[0], key)
-                    if link and link.dst == args.id and link.type == hn.T_FWD:
-                        node.on_fwd(link, pkt[1], pkt[2])
+                    node.handle(pkt)
             except E5Error as err:  # includes E5Disconnected
                 node.stats["recoveries"] += 1
                 node.log(f"RECOVERING from: {err}")
