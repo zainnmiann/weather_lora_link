@@ -82,7 +82,7 @@ def main():
     ap.add_argument("--port", required=True)
     ap.add_argument("--key-file", required=True)
     ap.add_argument("--station", type=int, default=1)
-    ap.add_argument("--url", default="https://api.d7tech.net/api/v1/ingest")
+    ap.add_argument("--url", default="https://example.com/api/v1/ingest")
     ap.add_argument("--queue", default=str(Path.home() / "lakelink" / "upload_queue.jsonl"))
     ap.add_argument("--echo", action="store_true", help="print every station line")
     args = ap.parse_args()
